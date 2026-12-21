@@ -346,5 +346,6 @@ class ANWBFileRouteSensor(CoordinatorEntity[ANWBRoutesCoordinator], SensorEntity
         attributes = self.entity_description.attributes_fn(result) if self.entity_description.attributes_fn else {}
         if result.get("person"):
             attributes["person"] = result["person"]
+        attributes["route_id"] = self._route_id
         return attributes or None
 
